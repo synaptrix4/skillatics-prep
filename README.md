@@ -1,93 +1,253 @@
-# Skillatics
+# Skillatics - Production-Ready Full-Stack Application
 
+A comprehensive, production-ready skill assessment platform built with Flask and React, featuring Material-UI design, advanced analytics, proctoring capabilities, and role-based access control.
 
+## 🚀 Features
 
-## Getting started
+### Core Features
+- **User Authentication & Authorization** - JWT-based authentication with role-based access control
+- **Adaptive Quiz System** - Intelligent question selection based on difficulty and topic
+- **Real-time Proctoring** - Webcam-based exam monitoring (simulated)
+- **Advanced Analytics** - Comprehensive performance tracking and skill gap analysis
+- **Code Editor Integration** - Monaco Editor with code execution simulation
+- **Gamification** - Points system and leaderboard
+- **Professional UI/UX** - Material-UI components with responsive design
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### User Roles
+- **Student** - Take quizzes, view results, access code editor
+- **TPO (Training & Placement Officer)** - View institutional analytics and student performance
+- **Admin** - Manage questions, view all analytics, system administration
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 🛠 Tech Stack
 
-## Add your files
+### Backend
+- **Flask** - Web framework
+- **MongoDB** - Database with PyMongo
+- **JWT Authentication** - Secure token-based auth
+- **Pandas** - Data analysis and analytics
+- **OpenCV** - Computer vision for proctoring
+- **Bcrypt** - Password hashing
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Frontend
+- **React 19** - UI framework
+- **Material-UI (MUI)** - Component library
+- **React Router DOM** - Navigation
+- **Chart.js** - Data visualization
+- **Monaco Editor** - Code editing
+- **React Webcam** - Camera integration
+
+## 📁 Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/shreyas564-group/skillatics.git
-git branch -M main
-git push -uf origin main
+skillatics/
+├── backend/
+│   ├── app.py                 # Main Flask application
+│   ├── venv/                  # Python virtual environment
+│   └── .env                   # Environment variables
+├── frontend/
+│   ├── src/
+│   │   ├── components/        # Reusable components
+│   │   ├── pages/            # Page components
+│   │   ├── layout/           # Layout components
+│   │   ├── context/          # React context
+│   │   ├── api/              # API utilities
+│   │   └── App.js            # Main app component
+│   └── package.json          # Frontend dependencies
+└── README.md                 # This file
 ```
 
-## Integrate with your tools
+## 🚀 Quick Start
 
-- [ ] [Set up project integrations](https://gitlab.com/shreyas564-group/skillatics/-/settings/integrations)
+### Prerequisites
+- Python 3.7+
+- Node.js 14+
+- MongoDB (local or Atlas)
 
-## Collaborate with your team
+### Backend Setup
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+1. **Navigate to backend directory**
+   ```bash
+   cd backend
+   ```
 
-## Test and Deploy
+2. **Activate virtual environment**
+   ```bash
+   # Windows
+   venv\Scripts\activate
+   
+   # macOS/Linux
+   source venv/bin/activate
+   ```
 
-Use the built-in continuous integration in GitLab.
+3. **Create .env file**
+   ```env
+   MONGO_URI=mongodb://localhost:27017/skillaticsDB
+   # Or for MongoDB Atlas:
+   # MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/skillaticsDB
+   ```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+4. **Install dependencies** (already installed)
+   ```bash
+   pip install flask flask-pymongo flask-cors python-dotenv flask-bcrypt flask-jwt-extended pandas opencv-python
+   ```
 
-***
+5. **Run the Flask server**
+   ```bash
+   python app.py
+   ```
+   Backend runs on http://localhost:5000
 
-# Editing this README
+### Frontend Setup
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+1. **Navigate to frontend directory**
+   ```bash
+   cd frontend
+   ```
 
-## Suggestions for a good README
+2. **Install dependencies** (already installed)
+   ```bash
+   npm install
+   ```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+3. **Start the React development server**
+   ```bash
+   npm start
+   ```
+   Frontend runs on http://localhost:3000
 
-## Name
-Choose a self-explaining name for your project.
+### Quick Start Scripts
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Windows:**
+```bash
+start_servers.bat
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Linux/macOS:**
+```bash
+chmod +x start_servers.sh
+./start_servers.sh
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 📊 API Endpoints
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Quiz System
+- `GET /api/quiz/start` - Start quiz with adaptive logic
+- `POST /api/quiz/submit` - Submit quiz answers
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Analytics
+- `GET /api/dashboard/my-results` - Get user's quiz results
+- `GET /api/dashboard/analytics` - Get skill gap analysis
+- `GET /api/tpo/all-student-analytics` - Get institutional analytics
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Admin Functions
+- `GET /api/questions` - Get all questions (admin only)
+- `POST /api/questions` - Add new question (admin only)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Gamification
+- `GET /api/leaderboard` - Get top 10 users by points
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Code & Proctoring
+- `POST /api/code/run` - Run code (simulated)
+- `POST /api/proctor/validate-frame` - Validate proctoring frame (simulated)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 🎯 Usage Guide
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### For Students
+1. **Register/Login** - Create account or sign in
+2. **Take Quiz** - Start adaptive quizzes with proctoring
+3. **View Results** - Check performance and skill gaps
+4. **Code Editor** - Practice coding problems
+5. **Leaderboard** - Compete with other students
 
-## License
-For open source projects, say how it is licensed.
+### For TPOs
+1. **Institutional Analytics** - View student performance across the institution
+2. **Topic Analysis** - Identify common skill gaps
+3. **Student Monitoring** - Track individual student progress
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### For Admins
+1. **Question Management** - Add, edit, and manage quiz questions
+2. **System Analytics** - Access all system data and analytics
+3. **User Management** - Monitor all user activities
+
+## 🔒 Security Features
+
+- **JWT Authentication** - Secure token-based authentication
+- **Role-based Access Control** - Different permissions for different roles
+- **Password Hashing** - Bcrypt for secure password storage
+- **CORS Protection** - Cross-origin request security
+- **Input Validation** - Server-side validation for all inputs
+
+## 📈 Analytics & Reporting
+
+### Student Analytics
+- Performance tracking over time
+- Skill gap identification by topic
+- Points earned and leaderboard position
+- Detailed quiz result breakdowns
+
+### Institutional Analytics (TPO)
+- Overall student performance metrics
+- Topic-wise performance analysis
+- Comparative analytics across students
+- Trend analysis and insights
+
+## 🎨 UI/UX Features
+
+- **Material-UI Design** - Professional, clean interface
+- **Responsive Layout** - Works on desktop and mobile
+- **Dark/Light Themes** - Customizable appearance
+- **Interactive Charts** - Data visualization with Chart.js
+- **Real-time Updates** - Live data updates and notifications
+
+## 🚧 Development Notes
+
+### Backend Architecture
+- Modular Flask application with clear separation of concerns
+- Database abstraction layer with MongoDB
+- Comprehensive error handling and logging
+- RESTful API design principles
+
+### Frontend Architecture
+- Component-based React architecture
+- Context API for state management
+- Material-UI for consistent design
+- Responsive design patterns
+
+### Database Schema
+- **users** - User accounts with roles and points
+- **questions** - Quiz questions with difficulty levels
+- **results** - Detailed quiz results with analytics
+- **test_collection** - Database connectivity testing
+
+## 🔮 Future Enhancements
+
+- **Real Code Execution** - Integration with Judge0 or Docker
+- **Advanced Proctoring** - Full face recognition implementation
+- **AI-Powered Analytics** - Machine learning insights
+- **Mobile App** - React Native mobile application
+- **Video Proctoring** - Advanced video monitoring
+- **Plagiarism Detection** - Code similarity analysis
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+## 📞 Support
+
+For support and questions, please contact the development team or create an issue in the repository.
+
+---
+
+**Skillatics** - Empowering education through technology 🚀

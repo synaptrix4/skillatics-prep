@@ -1,0 +1,7 @@
+MONGO_URI = mongodb+srv://synaptrix4_db_user:J9XtgV7H3xSqyfMT@skillaticscluster.nlzuvuu.mongodb.net/?retryWrites=true&w=majority&appName=SkillaticsCluster
+JWT_SECRET_KEY=skillatics-production-secret-key-2024
+FLASK_ENV=development
+FLASK_DEBUG=True
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+APP_NAME=Skillatics
+APP_VERSION=1.0.0
